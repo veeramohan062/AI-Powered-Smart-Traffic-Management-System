@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Traffic Dashboard</title>
+  <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+</head>
+<body>
+  <h1>🚦 Smart Traffic Dashboard</h1>
+  <p>Vehicles detected: <span id="count">0</span></p>
+  <p>Signal: <span id="signal">RED</span></p>
+  <p>Green Time (sec): <span id="duration">20</span></p>
+
+  <script>
+    const socket = io();
+    socket.on("update", (data) => {
+      document.getElementById("count").innerText = data.vehicle_count;
+      document.getElementById("signal").innerText = data.signal;
+      document.getElementById("duration").innerText = data.duration;
+    });
+  </script>
+</body>
+</html>
